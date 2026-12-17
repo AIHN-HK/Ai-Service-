@@ -1,0 +1,56 @@
+# Câu ngắn tool trả cho agent. Mỗi giá trị là một template Jinja; biến ghi ở comment.
+# Kết quả nhiều dòng nằm ở file .md cùng thư mục.
+
+career_map:
+  missing_params: "Cần một trong: holland_group (R/I/A/S/E/C), cluster_letter (A-Z) hoặc career_name."
+  bad_holland_group: "Không nhận ra nhóm Holland '{{ group }}'. Dùng R/I/A/S/E/C."
+  no_area: Không có dữ liệu khối cho nhóm {{ group }}.
+  cluster_missing_in_source: Nhóm {{ letter }} không có trong tài liệu nguồn.
+  no_cluster: Không có nhóm ngành '{{ letter }}'.
+
+# name: tên nghề; basket: [tên nghề trong rổ]; max: số nghề tối đa; on_map: bool
+basket:
+  remove_missing: "Rổ không có '{{ name }}'. Rổ hiện tại: {{ basket | join(', ') or 'trống' }}."
+  removed: "Đã bỏ '{{ name }}'. Rổ: {{ basket | join(', ') or 'trống' }}."
+  exists: "'{{ name }}' đã có trong rổ."
+  full: Rổ đã đủ {{ max }} nghề. Muốn thêm thì bạn ấy cần bỏ bớt một nghề.
+  added: >-
+    Đã thêm '{{ name }}'. Rổ: {{ basket | join(', ') }}.{{ "" if on_map else
+    " Nghề này không có trên bản đồ; vẫn ghi vì bạn ấy tự chọn." }}
+
+# search_knowledge / search_web. max: số lần tra tối đa mỗi lượt
+lookup:
+  empty: Cần nội dung cần tra.
+  limit: >-
+    Lượt này đã tra {{ max }} lần, không tra thêm. Trả lời bằng những gì đã có, hoặc hẹn bạn ấy tự tìm hiểu tiếp.
+  kb_unavailable: >-
+    Kho tri thức hiện chưa dùng được. Câu hỏi chung về nghề (làm gì, cần kỹ năng gì) thì có thể nói khái quát theo
+    hiểu biết chung, nói rõ đó là thông tin chung và gợi ý bạn ấy tìm hiểu thêm; không đưa số liệu. Cần thông tin
+    cụ thể, mới thì thử search_web.
+  web_unavailable: >-
+    Tìm web hiện chưa dùng được. Đừng đoán số liệu; chỉ chỗ để bạn ấy tự tra (self_research_sources) hoặc hẹn tra sau.
+
+# id: số thứ tự việc hẹn
+appointment:
+  recorded: Đã ghi việc hẹn [{{ id }}].
+
+# nghe, truong; in_basket: bool
+decision:
+  empty: Cần tên nghề bạn ấy đã chọn.
+  recorded: >-
+    Đã ghi quyết định: {{ nghe }}{{ ", trường " ~ truong if truong else "" }}.{{ "" if in_basket else
+    " Nghề này chưa có trong rổ nghề; có thể hỏi bạn ấy có muốn thêm vào rổ không." }}
+
+# n: bước đích; label: tên bước; current: bước hiện tại; missing: [điều bước hiện tại còn thiếu]
+step:
+  invalid: "Bước phải từ 1 đến 6."
+  same: Đang ở bước {{ n }} rồi.
+  from_intro: Từ bước 0 chỉ sang được bước 1.
+  skip: "Đi từng bước một: từ bước {{ current }} chỉ sang được bước {{ current + 1 }} (hoặc quay lại bước trước)."
+  not_finished: "Chưa thể khép lại hành trình: kế hoạch còn thiếu {{ missing | join('; ') }}."
+  moved: Đã chuyển sang bước {{ n }}. {{ label }}.
+  moved_back: Đã quay lại bước {{ n }}. {{ label }}.
+  moved_early: >-
+    Đã chuyển sang bước {{ n }}. {{ label }}, dù bước {{ current }} còn thiếu: {{ missing | join('; ') }}.
+    Bạn ấy có thể quay lại bổ sung sau.
+  done: Đã khép lại hành trình. Từ giờ bạn là người đồng hành nghề của bạn ấy.

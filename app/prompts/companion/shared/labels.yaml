@@ -1,0 +1,52 @@
+# Nhãn dùng chung cho bản tin, thư ký và trang Hành trình. Tên bước, tên ô nằm ở ../ho_so.yaml.
+# Văn bản thuần, trừ các mục ghi "Template Jinja".
+
+statuses:
+  not_started: chưa
+  in_progress: đang
+  solid: vững
+
+# Khoảng nghỉ giữa hai buổi, viết thành chữ (session.describe_gap). Template Jinja, biến: n
+gap:
+  minutes: "{{ n }} phút"
+  hours: "{{ n }} giờ"
+  days: "{{ n }} ngày"
+  weeks: "{{ n }} tuần"
+
+# Tóm tắt khi đóng một buổi chưa có tóm tắt
+empty_session_summary: (buổi ngắn, chưa có tóm tắt)
+
+# Học sinh lưu gì trên trang Hành trình (mục "MỚI TRÊN WEB" của bản tin)
+web_forms:
+  ho_so: Sửa hồ sơ bản thân
+  ro_nghe: Sửa rổ nghề
+  bieu_mau_nghe: Biểu mẫu nghề
+  ly_do_chon: Lý do chọn nghề
+  schools: Biểu mẫu trường
+  experience: Biểu mẫu trải nghiệm
+  quyet_dinh: Quyết định nghề và trường
+  plan: Kế hoạch SMART
+
+# Điều còn thiếu để một bước vững (progress.missing). Template Jinja.
+thieu:
+  # label: nhãn ô; need: số mục cần; have: số mục đang có
+  o: "{{ label }}{{ ' (cần ' ~ need ~ ', đang có ' ~ have ~ ')' if need > 1 else '' }}"
+  # have, min, max: số nghề
+  ro_nghe: "rổ nghề cần {{ min }}-{{ max }} nghề (đang có {{ have }})"
+  # career: tên nghề; items: [nhãn ô còn trống]
+  nghe_o: "{{ career }}: chưa có {{ items | join(', ') }}"
+  # career; have, need: số mục biểu mẫu nghề đã điền / cần
+  nghe_bieu_mau: "{{ career }}: biểu mẫu nghề mới điền {{ have }}/11 mục (cần {{ need }})"
+  truong_chua_co_ro: chưa có rổ nghề để tìm trường
+  # careers: [tên nghề]
+  truong: "chưa có trường kèm điểm chuẩn cho: {{ careers | join(', ') }}"
+  trai_nghiem: chưa có trải nghiệm nào ghi việc đã làm và tự chấm điểm
+  quyet_dinh: chưa chốt nghề và trường
+  # items: [nhãn phần đầu kế hoạch còn trống]
+  ke_hoach_dau: "kế hoạch chưa có: {{ items | join(', ') }}"
+  # have, need: số hoạt động
+  ke_hoach_dong: "kế hoạch cần ít nhất {{ need }} hoạt động (đang có {{ have }})"
+  # groups: [nhãn nhóm còn thiếu]
+  ke_hoach_nhom: "kế hoạch chưa có hoạt động nhóm: {{ groups | join(', ') }}"
+  # count: số hoạt động chưa đủ 5 cột
+  ke_hoach_smart: "{{ count }} hoạt động chưa đủ 5 cột S, M, A, R, T"

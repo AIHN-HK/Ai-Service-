@@ -1,0 +1,163 @@
+# Phiếu hồ sơ hành trình: định nghĩa các ô mà chat, thư ký và trang Hành trình cùng dùng.
+# Sửa nhãn, mô tả, ngưỡng ở đây, không cần đụng code (app/services/companion/ho_so.py đọc file này).
+# Nguồn nghiệp vụ: slide kakaka1.pdf (trang 7, 9, 15-33) và tài liệu Quy trình hướng nghiệp.
+
+# Tên các bước (0 = làm quen, 6 = xong hành trình)
+buoc:
+  0: Làm quen
+  1: Hiểu bản thân
+  2: Hiểu ngành nghề
+  3: Hiểu trường đào tạo
+  4: Trải nghiệm và ra quyết định
+  5: Lập kế hoạch
+  6: Hoàn thành hành trình
+
+# Ô của bước 1 (thứ tự = thứ tự hiển thị).
+#   label      nhãn trên trang và trong bản tin
+#   mo_ta      gợi ý cho thư ký: ô này ghi gì
+#   kieu       list (nhiều mục) | text (một mục, ghi mới thì thay)
+#   toi_thieu  số mục cần có để coi là đủ (chỉ xét khi bat_buoc)
+#   bat_buoc   cần để bước 1 vững
+#   ai_dien    thư ký được ghi từ chat (false: chỉ học sinh tự điền trên web)
+o:
+  so_thich:
+    label: Sở thích
+    mo_ta: Việc bạn ấy thích làm, làm lâu không chán (môn học, hoạt động, việc nhà, CLB); giữ ví dụ cụ thể.
+    kieu: list
+    toi_thieu: 3
+    bat_buoc: true
+    ai_dien: true
+  kha_nang:
+    label: Khả năng
+    mo_ta: Việc bạn ấy làm tốt, hay được nhờ, được khen; giữ ví dụ cụ thể.
+    kieu: list
+    toi_thieu: 3
+    bat_buoc: true
+    ai_dien: true
+  tinh_cach:
+    label: Tính cách
+    mo_ta: >-
+      Bạn ấy TỰ thấy mình là người thế nào (hướng nội/hướng ngoại, cẩn thận, thích một mình hay làm nhóm...).
+      Lời người khác nhận xét không ghi ở đây.
+    kieu: text
+    toi_thieu: 1
+    bat_buoc: true
+    ai_dien: true
+  han_che:
+    label: Hạn chế
+    mo_ta: Điểm yếu, việc bạn ấy thấy khó hoặc ngại, do CHÍNH bạn ấy tự nhận. Lời người khác nhận xét không ghi ở đây.
+    kieu: list
+    toi_thieu: 1
+    bat_buoc: true
+    ai_dien: true
+  hoc_tap:
+    label: Học tập
+    mo_ta: Môn mạnh, môn yếu, điểm số hoặc học lực, khối thi dự định.
+    kieu: list
+    toi_thieu: 1
+    bat_buoc: true
+    ai_dien: true
+  uoc_mo:
+    label: Ước mơ
+    mo_ta: Điều bạn ấy mong có trong tương lai (công việc, cuộc sống, gia đình).
+    kieu: text
+    toi_thieu: 1
+    bat_buoc: true
+    ai_dien: true
+  holland_phan_hoi:
+    label: Cảm nhận về kết quả Holland
+    mo_ta: Bạn ấy thấy mình giống hoặc không giống nhóm Holland nào, vì sao (chỉ khi bạn ấy tự nói về kết quả).
+    kieu: text
+    toi_thieu: 1
+    bat_buoc: true
+    ai_dien: true
+  nguoi_khac_nhan_xet:
+    label: Người khác nhận xét
+    mo_ta: Ai (bố mẹ, thầy cô, bạn bè) nhận xét gì về bạn ấy.
+    kieu: list
+    toi_thieu: 0
+    bat_buoc: false
+    ai_dien: true
+  mong_doi_o_nghe:
+    label: Mong đợi ở nghề
+    mo_ta: Điều bạn ấy muốn có ở công việc sau này (thu nhập, ổn định, sáng tạo, giúp người, tự do...).
+    kieu: list
+    toi_thieu: 0
+    bat_buoc: false
+    ai_dien: true
+  lo_lang:
+    label: Lo lắng
+    mo_ta: Nỗi lo, rào cản về chọn nghề, học tập, thi cử (không ghi chuyện riêng tư, sức khỏe, gia đình mâu thuẫn).
+    kieu: list
+    toi_thieu: 0
+    bat_buoc: false
+    ai_dien: true
+
+# Ô riêng của mỗi nghề trong rổ mà thư ký được ghi từ chat (cần tên nghề).
+o_nghe:
+  ly_do_chon:
+    label: Vì sao chọn nghề này
+    mo_ta: Vì sao bạn ấy muốn chọn nghề này (sở thích, mong đợi, ai truyền cảm hứng).
+  loi_the_voi_toi:
+    label: Lợi thế và ý nghĩa với tôi
+    mo_ta: Điểm mạnh của CHÍNH bạn ấy với nghề này, nghề có ý nghĩa gì với bạn ấy.
+  kho_khan_voi_toi:
+    label: Khó khăn với tôi
+    mo_ta: Khó khăn, lo lắng của CHÍNH bạn ấy với nghề này.
+
+# Biểu mẫu nghề (slide trang 9), 11 mục. Học sinh tự điền trên web; mục 10-11 thư ký cũng ghi được.
+bieu_mau_nghe:
+  dinh_nghia: Định nghĩa
+  nganh_nho: Nhóm ngành này gồm những ngành/nghề nào
+  ky_nang_pham_chat: Kỹ năng, đức tính/phẩm chất cần thiết
+  truong_trong_nuoc: Trường trong nước
+  truong_du_hoc: Trường du học
+  kha_nang_tim_viec: Khả năng tìm việc
+  muc_luong: Mức lương
+  trien_vong: Triển vọng nghề, cơ hội phát triển
+  chong_chi_dinh: Chống chỉ định cần thiết
+  loi_the_voi_toi: Lợi thế và ý nghĩa với tôi
+  kho_khan_voi_toi: Khó khăn với tôi
+
+# Ô quyết định (bước 4)
+quyet_dinh:
+  nghe: Nghề đã chọn
+  truong: Trường dự định
+  ly_do: Lý do
+
+# Kế hoạch SMART (bước 5, slide trang 15-33)
+smart:
+  dau:
+    uoc_mo: Ước mơ
+    muc_tieu_ngan_han: Mục tiêu ngắn hạn
+    muc_tieu_dai_han: Mục tiêu dài hạn
+    cam_ket: Cam kết
+  cot:
+    nhom: Hoạt động khái quát
+    cu_the: Hoạt động cụ thể (S)
+    ket_qua: Kết quả mong đợi (M)
+    cach_thuc: Cách thức thực hiện (A)
+    nguon_luc: Nguồn lực (R)
+    thoi_gian: Thời gian (T)
+  nhom:
+    hieu_ban_than: Hiểu bản thân
+    tim_hieu_nganh: Tìm thông tin ngành
+    tim_hieu_truong: Tìm thông tin trường
+    hoc_tap: Phát triển năng lực học tập
+    ky_nang_mem: Phát triển kỹ năng mềm
+    trai_nghiem: Trải nghiệm nghề
+    khac: Khác
+  nguon_luc:
+    ca_nhan: Cá nhân
+    gia_dinh: Gia đình
+    nha_truong: Nhà trường
+    to_chuc: Tổ chức
+
+# Ngưỡng "vững" của từng bước (progress.py)
+tieu_chi:
+  ro_nghe_min: 2
+  ro_nghe_max: 5
+  bieu_mau_toi_thieu: 6               # số mục biểu mẫu nghề đã điền, mỗi nghề
+  bieu_mau_bat_buoc: [loi_the_voi_toi, kho_khan_voi_toi]
+  ke_hoach_dong_toi_thieu: 5
+  ke_hoach_nhom_bat_buoc: [hoc_tap, ky_nang_mem]
