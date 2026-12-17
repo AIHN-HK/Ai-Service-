@@ -5,7 +5,8 @@ Companion turn orchestration. One chat turn:
   -> AGENT (stream): instructions = system + current step card + briefing; session 1 starts with the fixed welcome
   -> save messages and journey (web updates marked seen) -> fire the recorder in the background.
 
-`stream_turn` yields text deltas (the WebSocket turns them into `token` frames). If the consumer stops
+`stream_turn` yields text deltas (the WebSocket turns them into `token` frames) and a `ToolCalled` just
+before each tool runs, so the page can show what the agent is doing. If the consumer stops
 early (disconnect), nothing of the turn is saved. Always consume it with `contextlib.aclosing` so the
 student lock is released as soon as the consumer stops.
 """
@@ -107,7 +108,7 @@ class CompanionService:
         )
         self.last: TurnOutcome | None = None
 
-    async def stream_turn(self, req: TurnRequest) -> AsyncIterator[str]:
+    async def stream_turn(self, req: TurnRequest) -> AsyncIterator[str | ToolCalled]:
         now = req.now or utcnow()
         t0 = time.perf_counter()
         async with self.lock.hold(req.student_key):
@@ -163,6 +164,7 @@ class CompanionService:
                             yield ev.text
                         elif isinstance(ev, ToolCalled):
                             tools.append(f"{ev.name}({ev.arguments})")
+                            yield ev
                 reply = "".join(chunks).strip()
                 if not reply:
                     raise EmptyReplyError(req.student_key)

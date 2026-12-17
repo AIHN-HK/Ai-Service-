@@ -7,6 +7,8 @@ WebSocket chat endpoint, matching the Backend contract (Backend/src/modules/chat
 - `end` without any non-empty token is a protocol error for Backend, so an empty reply becomes `error`.
 - Backend cuts after 30 s without a frame: while the agent is busy (waiting for the student lock,
   calling tools) we send an empty `token` every few seconds as a keepalive.
+- When the agent calls a tool we send an empty `token` carrying the tool's name in `tool`. Backend ignores
+  fields it does not know, so this does not change the contract. Arguments are never sent.
 - Cancel = Backend closes the socket: the turn task is cancelled and nothing of the turn is saved.
   `POST /api/v1/chat/cancel` (Redis Pub/Sub) cancels across workers through `running_tasks`.
 """
@@ -31,6 +33,7 @@ from app.middleware.rate_limit import get_rate_limiter
 from app.middleware.request_queue import llm_semaphore
 from app.schemas.chat import ChatFrame
 from app.services.companion.companion_service import EmptyReplyError, TurnRequest
+from app.services.llm.agents_runtime import ToolCalled
 from app.utils.student_lock import LockTimeout
 
 logger = logging.getLogger(__name__)
@@ -71,7 +74,8 @@ async def _read_frame(ws: WebSocket, path_session_id: str) -> ChatFrame:
     return frame
 
 
-async def _with_heartbeat(stream: AsyncIterator[str], interval: float) -> AsyncIterator[str | None]:
+async def _with_heartbeat(stream: AsyncIterator[str | ToolCalled],
+                          interval: float) -> AsyncIterator[str | ToolCalled | None]:
     """Yield the stream's items; yield None when nothing came for `interval` seconds."""
     it = stream.__aiter__()
     pending: asyncio.Future | None = None
@@ -109,6 +113,8 @@ async def _run_turn(ws: WebSocket, req: TurnRequest) -> None:
                 async for delta in beats:
                     if delta is None:
                         await _send(ws, {"type": "token", "content": ""})
+                    elif isinstance(delta, ToolCalled):
+                        await _send(ws, {"type": "token", "content": "", "tool": delta.name})
                     elif delta:
                         sent += len(delta)
                         await _send(ws, {"type": "token", "content": delta})
