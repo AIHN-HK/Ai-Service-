@@ -76,6 +76,17 @@ async def test_basket_rules_career_form_and_reason(api):
     assert len(client.delete(f"{BASE}/basket/n0", params={"revision": 3}).json()["basket"]) == 4
 
 
+def test_career_name_with_a_slash_can_be_edited_and_removed(api):
+    client = api[0]
+    name = "Ti%E1%BA%BFp%20t%C3%A2n%2F%20Nh%C3%A2n%20vi%C3%AAn%20qu%E1%BA%A7y%20th%C3%B4ng%20tin"
+    client.post(f"{BASE}/basket", json={"revision": 0, "name": "Tiếp tân/ Nhân viên quầy thông tin"})
+    r = client.put(f"{BASE}/basket/{name}/form", json={"revision": 1, "bieu_mau": {"muc_luong": "8 triệu"}})
+    assert r.json()["basket"][0]["bieu_mau"] == {"muc_luong": "8 triệu"}
+    r = client.put(f"{BASE}/basket/{name}/reason", json={"revision": 2, "ly_do_chon": "thích giao tiếp"})
+    assert r.json()["basket"][0]["ly_do_chon"] == "thích giao tiếp"
+    assert client.delete(f"{BASE}/basket/{name}", params={"revision": 3}).json()["basket"] == []
+
+
 def test_schools_form_makes_step_three_solid(api):
     client, _ = api
     client.post(f"{BASE}/basket", json={"revision": 0, "name": "Giáo viên"})

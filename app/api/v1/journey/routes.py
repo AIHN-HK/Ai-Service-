@@ -134,19 +134,19 @@ async def add_career(student_key: str, body: CareerCreate,
     return await _apply(svc.add_career(student_key, body.revision, body.name))
 
 
-@router.delete("/{student_key}/basket/{name}")
+@router.delete("/{student_key}/basket/{name:path}")
 async def remove_career(student_key: str, name: str, revision: int = Query(..., ge=0),
                         svc: JourneyService = Depends(get_journey_service)) -> dict:
     return await _apply(svc.remove_career(student_key, revision, name))
 
 
-@router.put("/{student_key}/basket/{name}/form")
+@router.put("/{student_key}/basket/{name:path}/form")
 async def put_career_form(student_key: str, name: str, body: CareerFormUpdate,
                           svc: JourneyService = Depends(get_journey_service)) -> dict:
     return await _apply(svc.put_career_form(student_key, body.revision, name, body.bieu_mau))
 
 
-@router.put("/{student_key}/basket/{name}/reason")
+@router.put("/{student_key}/basket/{name:path}/reason")
 async def put_career_reason(student_key: str, name: str, body: CareerReasonUpdate,
                             svc: JourneyService = Depends(get_journey_service)) -> dict:
     return await _apply(svc.put_career_reason(student_key, body.revision, name, body.ly_do_chon))

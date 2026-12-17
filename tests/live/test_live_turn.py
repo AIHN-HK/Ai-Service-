@@ -14,7 +14,8 @@ def test_first_turn_streams_and_saves():
         deltas = []
         async for d in svc.stream_turn(TurnRequest(student_key="live-1", chat_session_id=1, now=T0,
                                                    text="Ứng dụng này giúp em được gì ạ?", test_json=TEST_JSON)):
-            deltas.append(d)
+            if isinstance(d, str):  # tool calls are streamed too
+                deltas.append(d)
         show(svc.last)
         assert len(deltas) > 1 and "".join(deltas).strip() == svc.last.reply
         assert svc.last.first_token_s is not None and svc.last.first_token_s < 15

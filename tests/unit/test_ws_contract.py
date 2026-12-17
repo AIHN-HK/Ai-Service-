@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from app.api import deps
 from app.api.v1.chat import websocket as ws_mod
 from app.services.companion.companion_service import EmptyReplyError
+from app.services.llm.agents_runtime import ToolCalled
 from app.utils.student_lock import LockTimeout
 
 ALLOWED = {"start", "token", "end", "error"}
@@ -95,6 +96,16 @@ def test_normal_turn(client):
                       {"type": "end"}]
     r = comp.requests[0]
     assert (r.student_key, r.chat_session_id, r.text) == ("user-5", 12, "Em chào anh")
+
+
+def test_tool_call_is_an_empty_token_with_its_name_only(client):
+    comp = FakeCompanion(deltas=(ToolCalled("search_web", '{"query": "riêng tư"}'), "Xong."))
+    assert run(client, comp, frame())[1:3] == [{"type": "token", "content": "", "tool": "search_web"},
+                                               {"type": "token", "content": "Xong."}]
+
+
+def test_tool_calls_alone_are_an_empty_reply(client):
+    assert run(client, FakeCompanion(deltas=(ToolCalled("read_journey", "{}"),)), frame())[-1]["type"] == "error"
 
 
 def test_without_user_id_student_is_keyed_by_session(client):
