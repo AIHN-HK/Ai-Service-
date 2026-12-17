@@ -1,0 +1,137 @@
+# Config: dev
+# Non-secret application settings for development environment.
+# Secrets (API keys, DB URIs) go in .env (gitignored).
+
+app:
+  name: "Chatbot Service"
+  env: dev
+
+# CORS
+cors:
+  allowed_origins:
+    - "*"
+
+# LLM
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.2
+  memory_temperature: 0.1
+  max_retries: 3
+
+# MongoDB
+mongodb:
+  db_name: "chatbot_service"
+  chat_history_ttl_days: 30
+
+# Knowledge Base
+knowledge:
+  mongo_db: "knowledge_ingestion"
+  qdrant_collection: "knowledge_vectors"
+  embedding_model: "text-embedding-3-small"   # phải trùng model của ETL-Service
+  search_top_k: 5
+  min_score: 0.4              # đoạn có độ tương đồng thấp hơn thì bỏ (tool search_knowledge). Đo 2026-12-17: câu lạc đề 0.32–0.34, câu đúng chủ đề ≥ 0.45
+
+# Memory
+memory:
+  max_history_messages: 20
+  vector_size: 1536
+  longterm:
+    window: 10
+    history_collection: "user_chat_history"
+    summary_token_threshold: 1000
+    chunk_size: 4
+    chunk_content_max_len: 500
+    search_limit: 3
+    history_limit: 2
+    min_score: 0.3
+    context_chunk_preview: 300
+  langmem:
+    store_collection: "langmem_store"
+    sync_interval: 5.0
+
+# Cache
+cache:
+  semantic:
+    enabled: true
+    collection: "semantic_cache"
+    threshold: 0.92
+    ttl_hours: 24
+    max_query_len: 500
+  tool:
+    enabled: true
+    ttl: 3600           # 1h
+  redis_ttl: 86400      # 1 day
+  search_ttl: 3600      # 1h
+  knowledge_ttl: 86400  # 24h
+  embedding_ttl: 604800 # 7d
+
+# Semantic Router
+semantic_router:
+  enabled: true
+  max_query_len: 200
+
+# Conversation Memory
+conv_mem_redis_ttl: 86400  # 24h
+
+# Search
+search:
+  num_results: 8
+  timeout: 15.0
+  depth: "basic"              # Tavily: basic (1 credit) | advanced (2 credit)
+  language: "lang_vi"
+  country: "countryVN"
+  safe: "active"
+
+# Input Validation
+validation:
+  max_message_length: 5000
+  max_tool_calls_per_turn: 3
+  summary_truncate_length: 300
+
+# Rate Limiting
+rate_limit:
+  max_requests: 100     # Higher for dev
+  window_seconds: 60
+
+# Circuit Breaker
+circuit_breaker:
+  failure_threshold: 3
+  recovery_timeout: 60
+
+# Request Queue
+queue:
+  max_concurrent: 10
+  timeout: 30
+
+
+# Agent đồng hành (OpenAI Agents SDK). Model có thể ghi đè bằng env COMPANION_AGENT_MODEL / COMPANION_RECORDER_MODEL.
+companion:
+  agent_model: "gpt-5.4-mini"
+  recorder_model: "gpt-5.4-mini"  # thư ký: nano hay gộp ý, ghi sai ô; 4o-mini hay bỏ sót ô Holland
+  guard_model: "gpt-5.4-nano"
+  agent_temperature: 0.5      # model reasoning chỉ nhận temperature khi effort = "none". 0.8 -> 0.5 (2026-12-17): ở 0.8 khoảng 3/100 lượt lẫn chữ Nga/Trung hoặc viết lệnh gọi tool thành chữ
+  agent_reasoning_effort: "none"   # agent: "none" để dùng được temperature, văn phong tự nhiên hơn
+  reasoning_effort: "low"     # thư ký, guard
+  max_turns: 8                # số vòng model <-> tool tối đa trong một lượt
+  session_gap_hours: 3        # cách tin trước >= gap thì mở buổi mới
+  compress_after_turns: 30    # buổi dài hơn (phần chưa nén) thì nén phần đầu
+  keep_last_turns: 10         # số lượt cuối luôn giữ nguyên văn
+  basket_max: 5
+  search_results: 5
+  search_snippet_chars: 240
+  lookup_max_per_turn: 3      # search_knowledge + search_web tối đa mỗi lượt
+  lookup_timeout_seconds: 12  # quá thì báo agent "chưa tra được"
+  kb_results: 4
+  web_results: 5
+  lookup_chars: 700           # cắt mỗi đoạn kết quả trước khi đưa agent
+  lock_wait_seconds: 20       # chờ khóa học sinh (Backend cắt sau 30 s không có frame)
+  lock_ttl_seconds: 180
+  heartbeat_seconds: 10       # gửi token rỗng giữ kết nối khi agent đang gọi tool
+  run_recorder: true
+  guard_enabled: true        # kiểm tra an toàn tin nhắn trước agent
+  guard_timeout_seconds: 4   # guard chậm hơn thì coi như bình thường
+  journeys_collection: "journeys"
+  messages_collection: "chat_messages"
+
+holland:
+  questions_per_group: 6      # 36 câu, 6 câu mỗi nhóm -> điểm nhóm 0-6

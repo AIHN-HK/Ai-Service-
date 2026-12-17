@@ -1,0 +1,1061 @@
+{
+ "nguon": "QUY TRÌNH HƯỚNG NGHIỆP.docx.pdf, tr.15-23 (ACT 2009, bản dịch Phoenix Ho 2018)",
+ "holland_to_khoi": {
+  "E": "Quản trị & Bán hàng",
+  "C": "Vận hành kinh doanh",
+  "R": "Kỹ thuật",
+  "I": "Khoa học & Công nghệ",
+  "A": "Nghệ thuật",
+  "S": "Dịch vụ xã hội"
+ },
+ "thieu_trong_nguon": [
+  "K",
+  "L",
+  "M",
+  "N"
+ ],
+ "khoi": [
+  {
+   "id": "E",
+   "ten": "Quản trị & Bán hàng",
+   "nhom": [
+    {
+     "chu": "A",
+     "ten": "Dịch vụ liên quan đến nhân sự",
+     "ten_en": "Employment- Related Services",
+     "nghe": [
+      {
+       "ten": "Nhà Quản trị Nhân sự",
+       "ma": "ESC"
+      },
+      {
+       "ten": "Trưởng phòng Tiền lương và Phúc lợi",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Chuyên viên Nhân sự",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Chuyên viên Quan hệ lao động",
+       "ma": "ECS"
+      }
+     ]
+    },
+    {
+     "chu": "B",
+     "ten": "Marketing & Bán hàng",
+     "ten_en": "Marketing & Sales",
+     "nghe": [
+      {
+       "ten": "Nhân viên tiếp thị qua điện thoại",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Nhân viên gây quỹ",
+       "ma": "ECA"
+      },
+      {
+       "ten": "Trưởng phòng Marketing",
+       "ma": "ECA"
+      },
+      {
+       "ten": "Nhân viên đại lý bất động sản",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Nhân viên du lịch và lữ hành",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Đại diện bán hàng cho nhà bán sỉ và nhà sản xuất (không gồm các sản phẩm khoa học công nghệ)",
+       "ma": "CER"
+      }
+     ]
+    },
+    {
+     "chu": "C",
+     "ten": "Quản lý",
+     "ten_en": "Management",
+     "nghe": [
+      {
+       "ten": "Nhà thầu/ Quản lý xây dựng",
+       "ma": "ERC"
+      },
+      {
+       "ten": "Quản lý dịch vụ thực phẩm",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Tổng quản lý và điều hành",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Người tổ chức sự kiện",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Quản lý tài sản, bất động sản, và các hội nhóm cộng đồng trong khuôn viên của bất động sản",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Điều hành cấp cao",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Nhà quản trị dịch vụ y tế và sức khỏe",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Quản lý hệ thống quy trình chính sách",
+       "ma": "CER"
+      },
+      {
+       "ten": "Chuyên viên quản lý rủi ro",
+       "ma": "CEI"
+      }
+     ]
+    },
+    {
+     "chu": "D",
+     "ten": "Quy định & Bảo vệ",
+     "ten_en": "Regulation & Protection",
+     "nghe": [
+      {
+       "ten": "Bảo vệ",
+       "ma": "RCE"
+      },
+      {
+       "ten": "Điều tra viên/ Thám tử tư",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Quản lý an ninh",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Người thu hóa đơn tiền dịch vụ",
+       "ma": "CES"
+      },
+      {
+       "ten": "Đại diện bồi thường bảo hiểm",
+       "ma": "CES"
+      },
+      {
+       "ten": "Nhân viên kiểm tra thuế",
+       "ma": "CES"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "ten": "Vận hành kinh doanh",
+   "nhom": [
+    {
+     "chu": "E",
+     "ten": "Truyền thông & Hồ sơ",
+     "ten_en": "Communications & Records",
+     "nghe": [
+      {
+       "ten": "Đại diện dịch vụ khách hàng",
+       "ma": "ESC"
+      },
+      {
+       "ten": "Nhà phiên dịch các báo cáo và thuật ngữ y tế",
+       "ma": "CRI"
+      },
+      {
+       "ten": "Nhân viên nhập liệu",
+       "ma": "CRE"
+      },
+      {
+       "ten": "Nhân viên tổng đài điện thoại",
+       "ma": "CSR"
+      },
+      {
+       "ten": "Thư ký văn phòng - hóa đơn, thanh toán",
+       "ma": "CER"
+      },
+      {
+       "ten": "Nhân viên tìm kiếm và thẩm định bất động sản",
+       "ma": "CER"
+      },
+      {
+       "ten": "Nhân viên tiếp nhận thông tin sửa chữa, thuê mướn và dịch vụ tân khách sạn",
+       "ma": "CES"
+      },
+      {
+       "ten": "Nhân viên hỗ trợ mở tài khoản mới",
+       "ma": "CES"
+      },
+      {
+       "ten": "Thư ký đặt hàng",
+       "ma": "CES"
+      },
+      {
+       "ten": "Tiếp tân/ Nhân viên quầy thông tin",
+       "ma": "CES"
+      },
+      {
+       "ten": "Ghi chép viên tòa án",
+       "ma": "CES"
+      },
+      {
+       "ten": "Trợ lý cao cấp và Thư ký điều hành",
+       "ma": "CES"
+      },
+      {
+       "ten": "Trợ lý Nhân sự (không gồm tính lương và chấm công)",
+       "ma": "CES"
+      },
+      {
+       "ten": "Kỹ thuật viên hồ sơ y tế và thông tin sức khỏe",
+       "ma": "CES"
+      },
+      {
+       "ten": "Thư ký văn phòng (không gồm thư ký pháp lý, y tế hay thư ký quản lý)",
+       "ma": "CES"
+      }
+     ]
+    },
+    {
+     "chu": "F",
+     "ten": "Giao dịch tài chính",
+     "ten_en": "Financial Transactions",
+     "nghe": [
+      {
+       "ten": "Thẩm định giá bất động sản",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Giao dịch viên ngân hàng",
+       "ma": "CER"
+      },
+      {
+       "ten": "Kế toán",
+       "ma": "CEI"
+      },
+      {
+       "ten": "Kiểm toán",
+       "ma": "CEI"
+      },
+      {
+       "ten": "Người phân tích ngân sách/ tín dụng",
+       "ma": "CEI"
+      },
+      {
+       "ten": "Nhân viên thẩm định bảo hiểm",
+       "ma": "CEI"
+      },
+      {
+       "ten": "Nhân viên tính lương",
+       "ma": "CES"
+      },
+      {
+       "ten": "Nhân viên đại lý đặt và giữ chỗ vé máy bay",
+       "ma": "CES"
+      },
+      {
+       "ten": "Ghi chép môi giới cổ phiếu, trái phiếu",
+       "ma": "CES"
+      },
+      {
+       "ten": "Nhân viên tính thuế",
+       "ma": "CES"
+      }
+     ]
+    },
+    {
+     "chu": "G",
+     "ten": "Phân phối & Điều phối",
+     "ten_en": "Distribution & Dispatching",
+     "nghe": [
+      {
+       "ten": "Nhân viên chuyển phát nhanh",
+       "ma": "RCE"
+      },
+      {
+       "ten": "Kiểm soát viên không lưu",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Nhân viên bưu điện",
+       "ma": "CRS"
+      },
+      {
+       "ten": "Nhân viên sắp xếp đơn hàng, bán sỉ và lẻ",
+       "ma": "CRE"
+      },
+      {
+       "ten": "Bưu tá",
+       "ma": "CRE"
+      },
+      {
+       "ten": "Nhân viên hành chính tại cơ sở vận chuyển và giao nhận",
+       "ma": "CRE"
+      },
+      {
+       "ten": "Thủ kho",
+       "ma": "CRE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "ten": "Kỹ thuật",
+   "nhom": [
+    {
+     "chu": "H",
+     "ten": "Vận hành, Vận chuyển & Liên quan",
+     "ten_en": "Transport Operation & Related",
+     "nghe": [
+      {
+       "ten": "Phi công",
+       "ma": "RIE"
+      },
+      {
+       "ten": "Tài xế xe buýt",
+       "ma": "RSE"
+      },
+      {
+       "ten": "Tài xế taxi và tài xế riêng",
+       "ma": "RES"
+      },
+      {
+       "ten": "Nhân viên bãi đậu xe",
+       "ma": "RCE"
+      },
+      {
+       "ten": "Thủy thủ",
+       "ma": "RCE"
+      },
+      {
+       "ten": "Thuyền trưởng",
+       "ma": "ERC"
+      }
+     ]
+    },
+    {
+     "chu": "I",
+     "ten": "Nông nghiệp, Lâm nghiệp & Liên quan",
+     "ten_en": "Agriculture, Forestry & Related",
+     "nghe": [
+      {
+       "ten": "Kỹ thuật viên lâm nghiệp và bảo tồn",
+       "ma": "RIE"
+      },
+      {
+       "ten": "Chuyên viên lâm nghiệp",
+       "ma": "RIE"
+      },
+      {
+       "ten": "Quản lý sử dụng tài nguyên đất và động vật hoang dã",
+       "ma": "RIE"
+      },
+      {
+       "ten": "Ngư dân",
+       "ma": "REI"
+      },
+      {
+       "ten": "Nhân viên kiểm soát loài vật gây hại",
+       "ma": "RCE"
+      },
+      {
+       "ten": "Quản lý vườn ươm/ nhà kính",
+       "ma": "ERC"
+      }
+     ]
+    },
+    {
+     "chu": "J",
+     "ten": "Khoa học Máy tính & Công nghệ Thông tin",
+     "ten_en": "Computer & Information Specialties",
+     "nghe": [
+      {
+       "ten": "Chuyên gia hỗ trợ khách hàng về máy tính",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Chuyên gia hỗ trợ mạng máy tính",
+       "ma": "REC"
+      },
+      {
+       "ten": "Lập trình viên máy tính",
+       "ma": "ICR"
+      },
+      {
+       "ten": "Chuyên viên phân tích hệ thống máy tính",
+       "ma": "ICR"
+      },
+      {
+       "ten": "Trợ lý thư viện",
+       "ma": "CRS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "ten": "Khoa học & Công nghệ",
+   "nhom": [
+    {
+     "chu": "O",
+     "ten": "Kỹ thuật & Công nghệ",
+     "ten_en": "",
+     "nghe": [
+      {
+       "ten": "Kỹ thuật viên giao thông",
+       "ma": "RIE"
+      },
+      {
+       "ten": "Kỹ sư nông nghiệp",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên Điện/ Điện tử",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên cơ khí",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên chế tạo robot",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên vận hành và chế tạo hàng không",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ sư xây dựng dân dụng",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên công nghệ môi trường",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Khảo sát viên",
+       "ma": "RCI"
+      },
+      {
+       "ten": "Kỹ sư hàng không vũ trụ",
+       "ma": "IRA"
+      },
+      {
+       "ten": "Kiến trúc sư hàng hải, đóng tàu",
+       "ma": "IRA"
+      },
+      {
+       "ten": "Kỹ sư nông nghiệp",
+       "ma": "IRE"
+      },
+      {
+       "ten": "Kỹ sư vật liệu",
+       "ma": "IRE"
+      },
+      {
+       "ten": "Kỹ sư y sinh",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kỹ sư hóa chất",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kỹ sư phần cứng máy tính",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kỹ sư năng lượng",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kỹ sư cơ khí",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kỹ sư hạt nhân",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kỹ sư dầu khí",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kỹ sư môi trường",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kiến trúc sư hàng hải, đóng tàu",
+       "ma": "IAR"
+      },
+      {
+       "ten": "Kỹ sư công nghiệp",
+       "ma": "ICE"
+      },
+      {
+       "ten": "Kiến trúc sư cảnh quan",
+       "ma": "AIR"
+      },
+      {
+       "ten": "Chuyên gia quản lý chất lượng",
+       "ma": "ECR"
+      }
+     ]
+    },
+    {
+     "chu": "P",
+     "ten": "Khoa học tự nhiên & Công nghệ",
+     "ten_en": "Natural Science & Technologies",
+     "nghe": [
+      {
+       "ten": "Chuyên gia về khoa học thực phẩm",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên X-quang",
+       "ma": "RCS"
+      },
+      {
+       "ten": "Nhà sinh học phân tử và tế bào",
+       "ma": "IRA"
+      },
+      {
+       "ten": "Nhà vật lý",
+       "ma": "IRA"
+      },
+      {
+       "ten": "Kỹ thuật viên hóa học",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Nhà hóa học",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Chuyên viên công nghệ và khoa học thực phẩm",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Nhà động vật học",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Nhà sinh vật học",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Nhà động vật học & môi trường tự nhiên",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Nhà sinh học phân tử và tế bào",
+       "ma": "IAR"
+      },
+      {
+       "ten": "Nhà dịch tễ học",
+       "ma": "ISR"
+      },
+      {
+       "ten": "Nhà toán học",
+       "ma": "ICA"
+      },
+      {
+       "ten": "Chuyên gia thống kê",
+       "ma": "CIR"
+      }
+     ]
+    },
+    {
+     "chu": "Q",
+     "ten": "Công nghệ y học",
+     "ten_en": "Medical Technologies",
+     "nghe": [
+      {
+       "ten": "Kỹ thuật viên phòng khám tim mạch",
+       "ma": "RIS"
+      },
+      {
+       "ten": "Kỹ thuật viên phòng thí nghiệm nha khoa",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên phòng thí nghiệm và xét nghiệm y tế",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên thú y",
+       "ma": "RIC"
+      },
+      {
+       "ten": "Kỹ thuật viên X-quang",
+       "ma": "IRS"
+      },
+      {
+       "ten": "Kỹ thuật viên phẫu thuật",
+       "ma": "RSC"
+      },
+      {
+       "ten": "Người ướp xác (chôn cất, hỏa táng)",
+       "ma": "RCI"
+      },
+      {
+       "ten": "Chuyên gia thiết bị hỗ trợ y tế (chân tay giả, niềng răng, thiết bị phẫu thuật)",
+       "ma": "IRS"
+      },
+      {
+       "ten": "Bác sĩ X-quang",
+       "ma": "IRS"
+      },
+      {
+       "ten": "Bác sĩ khám nghiệm tử thi",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Chuyên viên kỹ thuật công nghiệp",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Kỹ thuật viên phòng thí nghiệm y học",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Chuyên viên xét nghiệm chất lỏng và tế bào vi mô",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Chuyên gia dinh dưỡng",
+       "ma": "ISE"
+      },
+      {
+       "ten": "Dược sĩ",
+       "ma": "ICS"
+      },
+      {
+       "ten": "Kỹ thuật viên trị liệu tim, hô hấp",
+       "ma": "SRI"
+      },
+      {
+       "ten": "Kỹ thuật viên dinh dưỡng",
+       "ma": "SIR"
+      },
+      {
+       "ten": "Bác sĩ trị liệu chuyên khoa hô hấp",
+       "ma": "SIR"
+      }
+     ]
+    },
+    {
+     "chu": "R",
+     "ten": "Chẩn đoán Y khoa & Điều trị",
+     "ten_en": "Medical Diagnosis & Treatment",
+     "nghe": [
+      {
+       "ten": "Bác sĩ gây mê",
+       "ma": "IRS"
+      },
+      {
+       "ten": "Nha sĩ",
+       "ma": "IRS"
+      },
+      {
+       "ten": "Bác sĩ phẫu thuật",
+       "ma": "IRS"
+      },
+      {
+       "ten": "Bác sĩ thú y",
+       "ma": "IRS"
+      },
+      {
+       "ten": "Nhà nghiên cứu bệnh học",
+       "ma": "IRC"
+      },
+      {
+       "ten": "Bác sĩ dị ứng và miễn dịch học",
+       "ma": "ISR"
+      },
+      {
+       "ten": "Bác sĩ da liễu",
+       "ma": "ISR"
+      },
+      {
+       "ten": "Bác sĩ nội khoa",
+       "ma": "ISR"
+      },
+      {
+       "ten": "Bác sĩ sản khoa và phụ khoa",
+       "ma": "ISR"
+      },
+      {
+       "ten": "Chuyên viên đo thị lực",
+       "ma": "ISR"
+      },
+      {
+       "ten": "Bác sĩ nhi khoa",
+       "ma": "ISR"
+      },
+      {
+       "ten": "Bác sĩ chữa các bệnh về chân và cơ chân",
+       "ma": "ISR"
+      },
+      {
+       "ten": "Bác sĩ tâm thần",
+       "ma": "ISA"
+      },
+      {
+       "ten": "Chuyên gia thính học",
+       "ma": "ISC"
+      },
+      {
+       "ten": "Bác sĩ châm cứu",
+       "ma": "SRI"
+      },
+      {
+       "ten": "Kỹ thuật viên y tế phòng cấp cứu",
+       "ma": "SIR"
+      },
+      {
+       "ten": "Y tá và hộ sinh",
+       "ma": "SIR"
+      },
+      {
+       "ten": "Chuyên gia vật lý trị liệu",
+       "ma": "SIR"
+      },
+      {
+       "ten": "Trợ lý bác sĩ",
+       "ma": "SIR"
+      },
+      {
+       "ten": "Nhà nghiên cứu các bệnh về ngôn ngữ",
+       "ma": "SIA"
+      },
+      {
+       "ten": "Chuyên gia phục hồi chức năng nghề nghiệp",
+       "ma": "SIC"
+      }
+     ]
+    },
+    {
+     "chu": "S",
+     "ten": "Khoa học Xã hội",
+     "ten_en": "Social Science",
+     "nghe": [
+      {
+       "ten": "Nhà địa lý học",
+       "ma": "IRA"
+      },
+      {
+       "ten": "Nhà nhân chủng học",
+       "ma": "IAS"
+      },
+      {
+       "ten": "Nhà khoa học chính trị",
+       "ma": "IAS"
+      },
+      {
+       "ten": "Nhà xã hội học",
+       "ma": "IAS"
+      },
+      {
+       "ten": "Chuyên viên quy hoạch và thiết kế đô thị",
+       "ma": "IEA"
+      },
+      {
+       "ten": "Chuyên viên tiếp thị và phân tích thị trường",
+       "ma": "IEC"
+      },
+      {
+       "ten": "Nhà kinh tế học",
+       "ma": "ICE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A",
+   "ten": "Nghệ thuật",
+   "nhom": [
+    {
+     "chu": "T",
+     "ten": "Nghệ thuật Ứng dụng (Thị giác)",
+     "ten_en": "Applied Arts (Visual)",
+     "nghe": [
+      {
+       "ten": "Nhiếp ảnh gia",
+       "ma": "ARE"
+      },
+      {
+       "ten": "Thiết kế đồ họa",
+       "ma": "ARE"
+      },
+      {
+       "ten": "Thiết kế sắp đặt bối cảnh",
+       "ma": "ARE"
+      },
+      {
+       "ten": "Nhà thiết kế hoa tươi",
+       "ma": "AER"
+      },
+      {
+       "ten": "Nhà thiết kế thời trang",
+       "ma": "AER"
+      },
+      {
+       "ten": "Nhà thiết kế trình bày , sắp xếp hàng mẫu",
+       "ma": "AER"
+      },
+      {
+       "ten": "Biên tập video và phim ảnh",
+       "ma": "AEI"
+      }
+     ]
+    },
+    {
+     "chu": "U",
+     "ten": "Nghệ thuật Sáng tạo & Trình diễn",
+     "ten_en": "Creative & Performing Arts",
+     "nghe": [
+      {
+       "ten": "Vũ công",
+       "ma": "ARS"
+      },
+      {
+       "ten": "Biên đạo múa",
+       "ma": "ASE"
+      },
+      {
+       "ten": "Người mẫu",
+       "ma": "AER"
+      },
+      {
+       "ten": "Nhạc công",
+       "ma": "AER"
+      },
+      {
+       "ten": "Diễn viên",
+       "ma": "AES"
+      },
+      {
+       "ten": "Ca sĩ",
+       "ma": "AES"
+      }
+     ]
+    },
+    {
+     "chu": "V",
+     "ten": "Nghệ thuật Ứng dụng (Viết & Nói)",
+     "ten_en": "Applied Arts (Written & Spoken)",
+     "nghe": [
+      {
+       "ten": "Thông dịch viên và Biên dịch viên",
+       "ma": "ASC"
+      },
+      {
+       "ten": "Phóng viên",
+       "ma": "AEI"
+      },
+      {
+       "ten": "Biên tập viên",
+       "ma": "AEC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S",
+   "ten": "Dịch vụ xã hội",
+   "nhom": [
+    {
+     "chu": "W",
+     "ten": "Chăm sóc sức khỏe",
+     "ten_en": "Health Care",
+     "nghe": [
+      {
+       "ten": "Huấn luyện viên thể thao",
+       "ma": "SRI"
+      },
+      {
+       "ten": "Huấn luyện viên thể hình và thể dục nhịp điệu",
+       "ma": "SRE"
+      },
+      {
+       "ten": "Phụ tá chăm sóc sức khỏe gia đình",
+       "ma": "SRC"
+      },
+      {
+       "ten": "Phụ tá vật lý trị liệu",
+       "ma": "SRC"
+      },
+      {
+       "ten": "Phụ tá cho bác sĩ tâm thần",
+       "ma": "SRC"
+      },
+      {
+       "ten": "Chuyên gia vấn đề vệ sinh răng miệng",
+       "ma": "SRC"
+      },
+      {
+       "ten": "Nhà trị liệu nghệ thuật",
+       "ma": "SAI"
+      },
+      {
+       "ten": "Trợ lý chuyên khoa tâm thần",
+       "ma": "SER"
+      },
+      {
+       "ten": "Trợ lý y tế",
+       "ma": "SCR"
+      },
+      {
+       "ten": "Phụ tá nha sĩ",
+       "ma": "CRS"
+      }
+     ]
+    },
+    {
+     "chu": "X",
+     "ten": "Giáo dục",
+     "ten_en": "Education",
+     "nghe": [
+      {
+       "ten": "Huấn luyện viên",
+       "ma": "SRE"
+      },
+      {
+       "ten": "Giáo viên Giáo dục đặc biệt cấp Trung học Phổ thông",
+       "ma": "SIA"
+      },
+      {
+       "ten": "Giáo viên mẫu giáo (không gồm giáo dục đặc biệt)",
+       "ma": "SAE"
+      },
+      {
+       "ten": "Nhà quản trị giáo dục, chương trình/cơ sở mầm non",
+       "ma": "SEC"
+      },
+      {
+       "ten": "Nhà quản trị giáo dục, cấp Đại học/Cao đẳng",
+       "ma": "ECS"
+      }
+     ]
+    },
+    {
+     "chu": "Y",
+     "ten": "Dịch vụ cộng đồng",
+     "ten_en": "Community Services",
+     "nghe": [
+      {
+       "ten": "Nhà tâm lý học lâm sàng",
+       "ma": "ISA"
+      },
+      {
+       "ten": "Tư vấn quản lý trang trại và tư gia",
+       "ma": "SRE"
+      },
+      {
+       "ten": "Tư vấn viên vấn đề di truyền",
+       "ma": "SIA"
+      },
+      {
+       "ten": "Tư vấn viên sức khỏe tâm thần",
+       "ma": "SIA"
+      },
+      {
+       "ten": "Tư vấn viên phục hồi chức năng",
+       "ma": "SIA"
+      },
+      {
+       "ten": "Tư vấn viên về lạm dụng chất gây nghiện và rối loạn hành vi",
+       "ma": "SAI"
+      },
+      {
+       "ten": "Tư vấn nhà ở",
+       "ma": "SEC"
+      },
+      {
+       "ten": "Cố vấn tín dụng",
+       "ma": "ESC"
+      },
+      {
+       "ten": "Nhà điều hành hoạt động tôn giáo và giáo dục",
+       "ma": "ESC"
+      },
+      {
+       "ten": "Trợ lý pháp lý",
+       "ma": "CIE"
+      }
+     ]
+    },
+    {
+     "chu": "Z",
+     "ten": "Dịch vụ cá nhân",
+     "ten_en": "Personal Services",
+     "nghe": [
+      {
+       "ten": "Thợ cắt tóc",
+       "ma": "REC"
+      },
+      {
+       "ten": "Chuyên viên trang điểm",
+       "ma": "ARS"
+      },
+      {
+       "ten": "Nhà tạo mẫu tóc, và chuyên viên thẩm mỹ",
+       "ma": "AES"
+      },
+      {
+       "ten": "Người giữ trẻ",
+       "ma": "SAC"
+      },
+      {
+       "ten": "Nhân viên phục vụ nhà hàng",
+       "ma": "SEC"
+      },
+      {
+       "ten": "Nhân viên giữ cửa (nhà hàng, khách sạn)",
+       "ma": "SEC"
+      },
+      {
+       "ten": "Chuyên gia chăm sóc da",
+       "ma": "ESR"
+      },
+      {
+       "ten": "Tiếp viên hàng không",
+       "ma": "ESC"
+      },
+      {
+       "ten": "Người trình diễn tại cơ sở giải trí (ví dụ. điều hành trò chơi trong công viên, ảo thuật gia, hề,...)",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Nghệ nhân pha chế các thức uống từ cà phê/ cacao và một số đồ uống khác (Barista)",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Nghệ nhân pha chế các loại đồ uống có cồn (Bartender)",
+       "ma": "ECR"
+      },
+      {
+       "ten": "Hướng dẫn viên du lịch",
+       "ma": "ECS"
+      },
+      {
+       "ten": "Chuyên gia Quan hệ công chúng",
+       "ma": "EAS"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

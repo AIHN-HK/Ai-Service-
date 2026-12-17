@@ -1,0 +1,74 @@
+# Mô tả tool gửi cho LLM (thay docstring). companion/tools.py gắn vào schema khi nạp module và báo lỗi nếu
+# danh sách tham số ở đây lệch với chữ ký hàm. Văn bản thuần, không phải template.
+#   <tên tool>:
+#     description: mô tả tool
+#     params: {<tên tham số>: mô tả}
+
+read_journey:
+  description: Đọc đầy đủ hồ sơ của bạn ấy (các ô kèm lời bạn ấy đã nói, rổ nghề, quyết định).
+
+search_past_sessions:
+  description: Tìm lại nguyên văn những gì đã nói ở các buổi trước (vd 'mẹ nói gì về nghề giáo').
+  params:
+    query: Nội dung cần tìm, viết bằng từ khóa tiếng Việt.
+
+lookup_career_map:
+  description: Tra Bản đồ thế giới nghề nghiệp. Tên nghề chỉ được lấy từ kết quả của tool này.
+  params:
+    holland_group: R/I/A/S/E/C để xem khối ngành tương ứng, các nhóm ngành và nghề.
+    cluster_letter: Chữ cái nhóm ngành (A-Z) để xem danh sách nghề của nhóm đó.
+    career_name: Tên nghề để xem nó thuộc nhóm, khối nào.
+
+update_career_basket:
+  description: Thêm hoặc bỏ một nghề trong rổ nghề (2-5 nghề) mà BẠN ẤY tự chọn. Không tự thêm nghề bạn ấy chưa chọn.
+  params:
+    action: '"add" hoặc "remove".'
+    career_name: Tên nghề, đúng như trên bản đồ nếu có.
+
+read_student_forms:
+  description: Đọc biểu mẫu bạn ấy tự điền trên trang Hành trình (biểu mẫu nghề, trường, trải nghiệm, kế hoạch SMART).
+  params:
+    form: Một trong careers, schools, experience, plan; bỏ trống để đọc tất cả.
+
+self_research_sources:
+  description: Danh sách nguồn để bạn ấy tự tìm hiểu về một nghề hoặc trường (thay vì mình trả lời hết).
+  params:
+    topic: Vd 'nghề Trợ lý pháp lý' hoặc 'điểm chuẩn trường sư phạm'.
+
+search_knowledge:
+  description: >-
+    Tra kho tri thức hướng nghiệp do nhóm biên soạn: sổ tay các nhóm nghề, 30 câu hỏi thường gặp, quy trình tự
+    hướng nghiệp, buổi tư vấn mẫu. Dùng TRƯỚC search_web khi bạn ấy hỏi về một nghề, ngành cụ thể (công việc hằng
+    ngày, cần học gì, kỹ năng, môi trường, cơ hội việc làm), hoặc nêu một băn khoăn hướng nghiệp hay gặp (bố mẹ muốn
+    khác, kết quả trắc nghiệm đều thấp, sợ chọn sai). Không có số liệu theo năm (điểm chuẩn, học phí, lương).
+  params:
+    query: >-
+      Câu tra rõ ràng như tiêu đề tài liệu, viết lại chứ không chép lời nói, có tên nghề hoặc nhóm nghề
+      (vd 'công việc hằng ngày của kế toán', 'bố mẹ muốn con học ngành khác').
+
+search_web:
+  description: >-
+    Tìm trên web những thông tin cần MỚI hoặc kho tri thức không có: điểm chuẩn, chỉ tiêu, học phí, phương thức
+    xét tuyển năm nay, mức lương tham khảo, xu hướng tuyển dụng, ngày hội tuyển sinh. Kết quả có thể cũ hoặc sai:
+    luôn nói tên trang và năm.
+  params:
+    query: Từ khóa tiếng Việt, có tên trường, ngành và năm (vd 'điểm chuẩn Học viện Tài chính 2025 ngành kế toán').
+
+record_appointment:
+  description: Ghi một việc bạn ấy đã đồng ý tự làm trước lần trò chuyện sau (vd tìm hiểu 2 nghề, điền biểu mẫu trường).
+  params:
+    text: Việc cụ thể, ngắn gọn.
+
+record_decision:
+  description: Ghi quyết định khi BẠN ẤY tự nói rõ đã chọn nghề (và trường) nào. Không ghi khi bạn ấy còn phân vân.
+  params:
+    nghe: Nghề bạn ấy chọn.
+    truong: Trường dự định; để trống nếu chưa nói.
+    ly_do: Vì sao bạn ấy chọn, theo lời bạn ấy.
+
+chuyen_buoc:
+  description: >-
+    Đổi bước hiện tại của hành trình (0 làm quen, 1-5 các bước, 6 xong). Chỉ gọi khi bạn ấy đã đồng ý ở lượt này.
+    Đi tới từng bước một; quay lại bước trước lúc nào cũng được.
+  params:
+    den_buoc: Số bước muốn chuyển tới (1-6).
