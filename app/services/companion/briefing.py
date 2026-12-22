@@ -11,7 +11,7 @@ from __future__ import annotations
 from app.schemas.journey import STEP_DONE, Journey
 from app.services.companion import ho_so
 from app.services.companion import labels as L
-from app.services.companion.progress import missing, step_ready, steps_view
+from app.services.companion.progress import full_slots, missing, step_ready, steps_view, stuck_slot
 from app.services.companion.session import SessionTransition, describe_gap
 from app.services.knowledge import holland
 from app.utils.prompt_loader import render
@@ -75,6 +75,8 @@ def briefing_data(j: Journey, transition: SessionTransition | None = None, sensi
         "ready": 1 <= n <= 5 and step_ready(j, n),
         "next_label": ho_so.step_name(n + 1) if n < STEP_DONE else "",
         "missing": missing(j, n),
+        "full": full_slots(j) if n == 1 else [],
+        "stuck": stuck_slot(j) if n == 1 else None,
         "steps": steps_view(j),
         "profile": profile_view(j),
         "has_test": holland.has_result(j.test_json),

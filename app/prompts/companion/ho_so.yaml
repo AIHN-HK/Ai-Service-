@@ -161,3 +161,4 @@ tieu_chi:
   bieu_mau_bat_buoc: [loi_the_voi_toi, kho_khan_voi_toi]
   ke_hoach_dong_toi_thieu: 5
   ke_hoach_nhom_bat_buoc: [hoc_tap, ky_nang_mem]
+  lap_o_du: 2                         # số lượt ghi liên tiếp chỉ vào một ô đã đủ thì bản tin nhắc agent chuyển ô

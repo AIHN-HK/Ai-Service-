@@ -33,16 +33,18 @@ from app.utils.text import norm, overlap_score, quote_ok
 logger = logging.getLogger(__name__)
 
 SAME_APPOINTMENT = 0.6  # word overlap above which a recorder appointment repeats one already recorded
+SAME_ITEM = 0.6  # word overlap above which `thay_cho` names an existing slot item
 
 # ------------------------------------------------------------------ LLM output schema
 
 
 class SlotUpdate(BaseModel):
     o: str
-    thao_tac: Literal["them", "thay"]
+    thao_tac: Literal["them", "thay", "bo"]
     text: str
     quote: str
     nghe: str | None
+    thay_cho: str | None  # "thay"/"bo": the old item's text, copied from the current profile
 
 
 class SlotsOut(BaseModel):
@@ -66,6 +68,7 @@ class TurnRecord:
 @dataclass
 class RecorderResult:
     written: list[str] = field(default_factory=list)  # "so_thich: ..." / "[Nghề] loi_the_voi_toi: ..."
+    removed: list[str] = field(default_factory=list)  # "so_thich: <old text>" taken out on the student's word
     dropped: list[tuple[SlotUpdate, str]] = field(default_factory=list)
     new_appointments: list[int] = field(default_factory=list)
     done_appointments: list[int] = field(default_factory=list)
@@ -98,20 +101,50 @@ def slots_instructions() -> str:
 # ------------------------------------------------------------------ apply (pure, unit-tested)
 
 
-def _write_slot(j: Journey, u: SlotUpdate, rec: TurnRecord) -> str | None:
+def _student_owned(i: SlotItem) -> bool:
+    return i.edited or i.source == "student"
+
+
+def _find_item(items: list[SlotItem], old: str | None) -> SlotItem | None:
+    """The item `old` names: same text, else the best word overlap >= SAME_ITEM."""
+    if not old or not old.strip():
+        return None
+    for i in items:
+        if norm(i.text) == norm(old):
+            return i
+    score, best = max(((overlap_score(old, i.text), i) for i in items), key=lambda x: x[0], default=(0.0, None))
+    return best if score >= SAME_ITEM else None
+
+
+def _write_slot(j: Journey, u: SlotUpdate, rec: TurnRecord, res: RecorderResult) -> str | None:
     """Write one step-1 slot update; returns why it was dropped, or None."""
     d = ho_so.slots().get(u.o)
     if d is None or not d.ai_dien:
         return "unknown slot"
     items = j.slots.setdefault(u.o, [])
+    if u.thao_tac == "bo":
+        old = _find_item(items, u.thay_cho) or (items[0] if d.kieu == "text" and items else None)
+        if old is None:
+            return "nothing to remove"
+        if _student_owned(old):
+            return "edited by the student"
+        items.remove(old)
+        res.removed.append(f"{u.o}: {old.text}")
+        return None
     if any(norm(i.text) == norm(u.text) for i in items):
         return "duplicate"
     item = SlotItem(id=j.next_slot_id(), text=u.text.strip(), quote=u.quote.strip(), source="chat",
                     session_no=rec.session_no, turn=rec.turn)
     if d.kieu == "text":
-        if any(i.edited or i.source == "student" for i in items):
+        if any(_student_owned(i) for i in items):
             return "edited by the student"
         j.slots[u.o] = [item]
+        return None
+    old = _find_item(items, u.thay_cho) if u.thao_tac == "thay" else None
+    if old is not None:
+        if _student_owned(old):
+            return "edited by the student"
+        items[items.index(old)] = item
     else:
         items.append(item)
     return None
@@ -141,15 +174,18 @@ def apply_slots(j: Journey, out: SlotsOut, rec: TurnRecord, res: RecorderResult)
     """Merge the recorder output into the journey (see the module docstring for the rules)."""
     if not rec.sensitive:
         for u in out.cap_nhat:
-            if not u.text.strip():
+            if not u.text.strip() and u.thao_tac != "bo":
                 continue
             if not quote_ok(u.quote, [rec.student_text]):
                 res.dropped.append((u, "quote not in the student's message"))
                 continue
-            why = _write_career(j, u) if u.nghe else _write_slot(j, u, rec)
+            if u.thao_tac == "bo" and u.nghe:
+                res.dropped.append((u, "remove only applies to step-1 slots"))
+                continue
+            why = _write_career(j, u) if u.nghe else _write_slot(j, u, rec, res)
             if why:
                 res.dropped.append((u, why))
-            else:
+            elif u.thao_tac != "bo":
                 res.written.append(f"{'[' + u.nghe + '] ' if u.nghe else ''}{u.o}: {u.text.strip()}")
         for text in out.viec_hen_moi:
             text = text.strip()
@@ -200,9 +236,11 @@ class Recorder:
         if s is not None and needs_compression(s, settings.COMPANION_COMPRESS_AFTER_TURNS):
             await self._compress(rec.student_key, s.no, s.head_summary,
                                  *compression_range(s, settings.COMPANION_KEEP_LAST_TURNS), res)
-        logger.info("Recorder %s s%s t%s: +%d slots, %d dropped, +%d appointments, compressed=%s", rec.student_key,
-                    rec.session_no, rec.turn, len(res.written), len(res.dropped), len(res.new_appointments),
-                    res.compressed)
+        logger.info("Recorder %s s%s t%s: +%d slots, -%d slots, %d dropped, +%d appointments, compressed=%s",
+                    rec.student_key, rec.session_no, rec.turn, len(res.written), len(res.removed), len(res.dropped),
+                    len(res.new_appointments), res.compressed)
+        if res.removed:
+            logger.info("Recorder %s removed: %s", rec.student_key, res.removed)
         return res
 
     async def _compress(self, key: str, session_no: int, previous: str, after: int, upto: int,

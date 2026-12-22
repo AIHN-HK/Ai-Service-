@@ -19,8 +19,8 @@ def rec(text=STUDENT, sensitive=False):
                       reply="Kể thêm nhé.", sensitive=sensitive)
 
 
-def up(o, text, quote, thao_tac="them", nghe=None):
-    return SlotUpdate(o=o, thao_tac=thao_tac, text=text, quote=quote, nghe=nghe)
+def up(o, text, quote, thao_tac="them", nghe=None, thay_cho=None):
+    return SlotUpdate(o=o, thao_tac=thao_tac, text=text, quote=quote, nghe=nghe, thay_cho=thay_cho)
 
 
 def out(*updates, moi=(), xong=(), tom_tat="Nói về vẽ."):
