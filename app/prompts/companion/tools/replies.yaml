@@ -14,9 +14,13 @@ basket:
   removed: "Đã bỏ '{{ name }}'. Rổ: {{ basket | join(', ') or 'trống' }}."
   exists: "'{{ name }}' đã có trong rổ."
   full: Rổ đã đủ {{ max }} nghề. Muốn thêm thì bạn ấy cần bỏ bớt một nghề.
+  # min: số nghề tối thiểu của rổ (ho_so.yaml > tieu_chi > ro_nghe_min)
   added: >-
     Đã thêm '{{ name }}'. Rổ: {{ basket | join(', ') }}.{{ "" if on_map else
     " Nghề này không có trên bản đồ; vẫn ghi vì bạn ấy tự chọn." }}
+    {% if basket | length < min %}Rổ mới có {{ basket | length }}/{{ min }} nghề: hỏi vì sao chọn nghề này, rồi rủ
+    bạn ấy chọn thêm một nghề để so sánh; chưa mời sang điền biểu mẫu.{% else %}Mời bạn ấy sang Biểu mẫu nghề ở
+    trang Hành trình tự điền thông tin cho các nghề trong rổ; trong chat chỉ hỏi vì sao chọn, lợi thế, điều lo.{% endif %}
 
 # search_knowledge / search_web. max: số lần tra tối đa mỗi lượt
 lookup:

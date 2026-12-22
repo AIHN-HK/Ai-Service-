@@ -32,7 +32,10 @@ def test_step_replies_render():
         "Đi từng bước một: từ bước 2 chỉ sang được bước 3 (hoặc quay lại bước trước)."
     assert "a; b" in render_phrase(path, "step.moved_early", n=2, label="X", current=1, missing=["a", "b"])
     assert "chưa có trong rổ" not in render_phrase(path, "decision.recorded", nghe="a", truong="", in_basket=True)
-    assert "không có trên bản đồ" in render_phrase(path, "basket.added", name="a", basket=["a"], on_map=False)
+    one = render_phrase(path, "basket.added", name="a", basket=["a"], on_map=False, min=2)
+    assert "không có trên bản đồ" in one and "1/2" in one and "trang Hành trình" not in one
+    two = render_phrase(path, "basket.added", name="b", basket=["a", "b"], on_map=True, min=2)
+    assert "trang Hành trình" in two and "chọn thêm" not in two
 
 
 def test_missing_phrases_render():
