@@ -134,7 +134,8 @@ def _update_career_basket(ctx: TurnContext, action: Literal["add", "remove"], ca
     j.basket.append(BasketCareer(name=final, on_map=canonical is not None, added_by="chat",
                                  added_session=ctx.session_no))
     ctx.note(f"thêm vào rổ: {final}" + ("" if canonical else " (ngoài bản đồ)"))
-    return _say("basket.added", name=final, basket=[c.name for c in j.basket], on_map=canonical is not None)
+    return _say("basket.added", name=final, basket=[c.name for c in j.basket], on_map=canonical is not None,
+                min=ho_so.criteria()["ro_nghe_min"])
 
 
 def _read_student_forms(ctx: TurnContext, form: str | None = None) -> str:

@@ -8,6 +8,8 @@ Biến:
   ready             bool: bước hiện tại (1-5) đã đủ để mời sang bước sau
   next_label        tên bước sau ("" nếu không có)
   missing           [str] bước hiện tại còn thiếu gì
+  full              [str] nhãn các ô bước 1 đã đủ (chỉ ở bước 1)
+  stuck             None | nhãn ô đã đủ mà mấy lượt gần đây chỉ quanh nó (progress.stuck_slot)
   steps             [{step, label, status_label}]  5 bước
   profile           [{label, entries: [{text, edited}]}]  các ô bước 1 đã có
   has_test          bool
@@ -40,6 +42,12 @@ BƯỚC HIỆN TẠI: {{ step.no }}. {{ step.label }}
 Bước này ĐÃ ĐỦ. Khi hợp lúc, tóm lại và hỏi bạn ấy có muốn sang bước {{ step.no + 1 }} ({{ next_label }}) không.
 {% else %}
 Còn thiếu: {{ missing | join("; ") }}
+{% if full %}
+Đã đủ: {{ full | join(", ") }}
+{% endif %}
+{% if stuck %}
+Mấy lượt gần đây đều quanh {{ stuck }} (đã đủ): lượt này ghi nhận ngắn rồi bắc cầu sang một ô còn thiếu.
+{% endif %}
 {% endif %}
 {% endif %}
 Tiến độ 5 bước: {% for s in steps %}{{ s.step }}. {{ s.label }}: {{ s.status_label }}{{ " | " if not loop.last else "" }}{% endfor +%}

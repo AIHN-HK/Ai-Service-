@@ -23,7 +23,10 @@ Việc 1, cap_nhat: điều MỚI học sinh tự nói về bản thân trong TI
   không viết kiểu biên bản ("Học sinh cho biết...").
 - MỖI Ý MỘT MỤC: học sinh kể nhiều điều trong một tin thì tách thành nhiều mục, mỗi mục một quote riêng.
   Vd "Em thích sắp xếp đồ đạc. Em còn hay ghi sổ chi tiêu cho cả nhà." -> HAI mục so_thich.
-- thao_tac: "them" để thêm một mục; "thay" khi học sinh nói lại khác đi điều đã có ở ô một mục.
+- thao_tac: "them" để thêm một mục; "thay" khi học sinh nói lại khác đi điều đã có ở ô một mục, hoặc làm rõ, thu hẹp
+  một mục đã có ở ô nhiều mục ("thích vẽ" -> "vẽ cảnh không có người"); "bo" khi học sinh nói một mục đã có không
+  còn đúng nữa hoặc muốn làm lại từ đầu: mỗi mục cũ một "bo", không ghi câu rút lại thành mục mới.
+- thay_cho: với "thay", "bo": chép đúng text của mục cũ trong HỒ SƠ HIỆN CÓ; với "them": null.
 - nghe: tên nghề trong rổ khi ô là ô của nghề; ngược lại null.
 - Mỗi ý chỉ ghi vào MỘT ô hợp nhất, không chép cùng một ý sang nhiều ô. Điều người khác nói về học sinh
   ("mẹ em bảo em cẩn thận") chỉ ghi vào nguoi_khac_nhan_xet, không ghi thành tính cách hay hạn chế của học sinh.

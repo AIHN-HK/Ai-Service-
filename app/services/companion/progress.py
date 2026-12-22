@@ -16,16 +16,47 @@ from app.utils.text import norm
 STEPS = (1, 2, 3, 4, 5)
 
 
-def _slot_missing(j: Journey) -> list[str]:
+def _slot_counts(j: Journey) -> list[tuple[str, str, int, int]]:
+    """(key, label, have, need) of each required step-1 slot."""
     out = []
     for key, d in ho_so.slots().items():
-        if not d.bat_buoc:
-            continue
-        have = sum(1 for i in j.slot(key) if i.text.strip())
-        need = max(1, d.toi_thieu)
-        if have < need:
-            out.append(L.missing("o", label=d.label, need=need, have=have))
+        if d.bat_buoc:
+            out.append((key, d.label, sum(1 for i in j.slot(key) if i.text.strip()), max(1, d.toi_thieu)))
     return out
+
+
+def _slot_missing(j: Journey) -> list[str]:
+    return [L.missing("o", label=label, need=need, have=have)
+            for _, label, have, need in _slot_counts(j) if have < need]
+
+
+def full_slots(j: Journey) -> list[str]:
+    """Labels of the required step-1 slots that already have enough items."""
+    return [label for _, label, have, need in _slot_counts(j) if have >= need]
+
+
+def stuck_slot(j: Journey) -> str | None:
+    """Labels of the full slots the last N recorded turns of this session only wrote to, or None.
+
+    N = ho_so.yaml > tieu_chi > lap_o_du. Lets the briefing nudge the agent toward a slot still missing.
+    """
+    n = int(ho_so.criteria().get("lap_o_du", 2))
+    s = j.current_session
+    if s is None or n < 1:
+        return None
+    full = {key for key, _, have, need in _slot_counts(j) if have >= need}
+    by_turn: dict[int, set[str]] = {}
+    for key, items in j.slots.items():
+        for i in items:
+            if i.source == "chat" and i.session_no == s.no and i.turn is not None and i.text.strip():
+                by_turn.setdefault(i.turn, set()).add(key)
+    recent = [by_turn[t] for t in sorted(by_turn)[-n:]]
+    if len(recent) < n:
+        return None
+    keys = set().union(*recent)
+    if not keys <= full:
+        return None
+    return ", ".join(d.label for k, d in ho_so.slots().items() if k in keys)
 
 
 def _careers_missing(j: Journey) -> list[str]:
@@ -133,4 +164,5 @@ def can_finish(j: Journey) -> bool:
     return step_ready(j, 5)
 
 
-__all__ = ["STEPS", "STEP_DONE", "missing", "step_ready", "has_data", "step_status", "steps_view", "can_finish"]
+__all__ = ["STEPS", "STEP_DONE", "missing", "full_slots", "stuck_slot", "step_ready", "has_data", "step_status",
+           "steps_view", "can_finish"]
