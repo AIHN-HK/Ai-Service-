@@ -33,3 +33,9 @@ xyz/
 # Code cũ và prototype: chỉ giữ trên máy, không đưa vào repo
 archive/
 tests/live/reports/
+
+# Không phải code: tài liệu, sổ tay dự án, kết quả test tải (giữ trên máy, không đưa vào repo)
+claude-guide/
+docs/
+results/
+tests/performance/results/
